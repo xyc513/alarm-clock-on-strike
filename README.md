@@ -17,8 +17,12 @@ python3 main.py
 ```
 
 That writes the sentence, UTF-8 with a trailing newline, to
-`/output/entry.txt`. If `/output` cannot be created, it falls back to
-`./output/entry.txt` in the working directory.
+`/output/entry.txt`. If `/output` cannot be created or written to —
+a plain checkout, or a read-only mount where the directory exists but
+rejects the file — it falls back to `./output/entry.txt` in the
+working directory. Each destination is tried end to end (create, then
+write); if neither accepts the file, the script exits with an error
+naming both destinations and why each one failed.
 
 ---
 
